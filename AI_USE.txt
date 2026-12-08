@@ -1,0 +1,6 @@
+AI Use in Project 2:
+Chat-GPT was used for explaining concepts so that I could fully understand the project.
+It explained concepts such as concurrency. It explained race conditions, 
+locks, and semaphores. It also explained possible causes for debugging purposes. 
+
+Files affected for debugging -> Main.java and Config.java

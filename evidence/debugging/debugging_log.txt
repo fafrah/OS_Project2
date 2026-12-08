@@ -1,0 +1,50 @@
+OPERATING SYSTEMS PROJECT 2
+Debugging investigations
+
+Invesitigation 1: Mismatched Name
+
+The Problem:
+When writing the code and compiling it, there was an issue with the delay setting in the Config class. 
+
+Investigation:
+After I checked the Config.java and compared the names to the one in the Main.java, I saw the issue. The configuration class
+declared the field as delay_ms, but the main program was looking for delayMs.
+
+The Cause:
+The field names did not match.
+
+My Solution:
+I changed the reference in Main.java to use config.delay_ms so it matched the field declared in Config.java.
+
+Verifying:
+I compiled the project again using:
+
+javac -d out src\*.java checker\TraceChecker.java
+
+And it was successful
+
+Invesitigation 2: Trace Checker References
+
+The Problem:
+VS Code displayed unresolved reference errors for Config and Job inside TraceChecker.java file.
+
+Investigation:
+I checked the project folders and tested compilation from the main project directory. The checker depended on classes located in the src folder.
+
+The Cause:
+The checker and source files were in completely separate folders. 
+
+My Solution:
+I used the following command from the main project directory:
+
+javac -d out src\*.java checker\TraceChecker.java
+
+This compiled the source files and checker together.
+
+Verification:
+It compiled correctly. I then ran TraceChecker against the public condition variable and semaphore traces and both of them displayed the following: PASS: Trace is valid.
+
+Conclusion:
+It taught to always double check that I'm using the correct field names and to be careful with capitalization. I also learned that source files in seperate folders
+have to be compiled together when they depend on eachother. 
+
